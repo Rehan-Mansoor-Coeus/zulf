@@ -24,8 +24,8 @@ function zer_output_schema() {
 add_action( 'wp_head', 'zer_output_schema', 99 );
 
 function zer_product_schema() {
-	global $product;
-	if ( ! $product ) {
+	$product = wc_get_product( get_queried_object_id() );
+	if ( ! $product || ! is_a( $product, 'WC_Product' ) ) {
 		return;
 	}
 

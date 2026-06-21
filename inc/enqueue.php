@@ -8,7 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 function zer_enqueue_assets() {
-	if ( is_front_page() ) {
+	$skip_fonts = is_front_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() );
+
+	if ( $skip_fonts ) {
 		wp_enqueue_style( 'zer-critical', ZER_URI . '/assets/css/critical.css', array(), ZER_VERSION );
 		wp_enqueue_style( 'zer-main', ZER_URI . '/assets/css/main.css', array( 'zer-critical' ), ZER_VERSION );
 	} else {
@@ -38,7 +40,10 @@ function zer_enqueue_assets() {
 			wp_enqueue_script( 'zer-shop', ZER_URI . '/assets/js/shop.js', array( 'zer-main' ), ZER_VERSION, true );
 		}
 
-		wp_enqueue_script( 'zer-marketing', ZER_URI . '/assets/js/marketing.js', array( 'zer-main' ), ZER_VERSION, true );
+		$load_marketing = ! ( function_exists( 'is_woocommerce' ) && is_woocommerce() );
+		if ( $load_marketing ) {
+			wp_enqueue_script( 'zer-marketing', ZER_URI . '/assets/js/marketing.js', array( 'zer-main' ), ZER_VERSION, true );
+		}
 
 		wp_localize_script( 'zer-main', 'zerData', array(
 			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
@@ -65,6 +70,23 @@ function zer_optimize_assets() {
 		wp_dequeue_script( 'wc-cart-fragments' );
 	}
 
+	if ( function_exists( 'is_woocommerce' ) && is_woocommerce() && ! is_cart() && ! is_checkout() ) {
+		wp_dequeue_style( 'wc-blocks-style' );
+		wp_dequeue_style( 'wc-blocks-vendors-style' );
+		wp_deregister_style( 'wc-blocks-style' );
+		wp_deregister_style( 'wc-blocks-vendors-style' );
+		wp_dequeue_style( 'photoswipe' );
+		wp_dequeue_style( 'photoswipe-default-skin' );
+		wp_dequeue_script( 'photoswipe' );
+		wp_dequeue_script( 'photoswipe-ui-default' );
+		wp_dequeue_script( 'flexslider' );
+		wp_dequeue_script( 'zoom' );
+		wp_dequeue_script( 'sourcebuster-js' );
+		wp_dequeue_script( 'wc-order-attribution' );
+		wp_dequeue_script( 'wc-single-product' );
+		wp_dequeue_script( 'jquery-blockui' );
+	}
+
 	if ( is_front_page() ) {
 		wp_dequeue_style( 'wc-blocks-style' );
 		wp_dequeue_style( 'wc-blocks-vendors-style' );
@@ -87,10 +109,10 @@ function zer_optimize_assets() {
 add_action( 'wp_enqueue_scripts', 'zer_optimize_assets', 999 );
 
 function zer_disable_cart_fragments( $enqueue ) {
-	if ( is_front_page() || is_page() ) {
-		return false;
+	if ( is_cart() || is_checkout() ) {
+		return $enqueue;
 	}
-	return $enqueue;
+	return false;
 }
 add_filter( 'woocommerce_cart_fragments_enabled', 'zer_disable_cart_fragments' );
 
@@ -104,7 +126,7 @@ function zer_defer_scripts( $tag, $handle, $src ) {
 add_filter( 'script_loader_tag', 'zer_defer_scripts', 10, 3 );
 
 function zer_preload_fonts() {
-	if ( is_front_page() ) {
+	if ( is_front_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) {
 		return;
 	}
 	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
@@ -215,3 +237,6 @@ function zer_clear_home_cache() {
 }
 add_action( 'customize_save_after', 'zer_clear_home_cache' );
 add_action( 'switch_theme', 'zer_clear_home_cache' );
+add_action( 'save_post_product', 'zer_clear_home_cache' );
+add_action( 'woocommerce_update_product', 'zer_clear_home_cache' );
+add_action( 'deleted_post', 'zer_clear_home_cache' );

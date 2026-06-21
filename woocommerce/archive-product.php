@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-get_header( 'shop' );
+get_header();
 ?>
 
 <main id="main" class="zer-main zer-shop-page">
@@ -44,4 +44,4 @@ get_header( 'shop' );
 	</div>
 </main>
 
-<?php get_footer( 'shop' ); ?>
+<?php get_footer(); ?>

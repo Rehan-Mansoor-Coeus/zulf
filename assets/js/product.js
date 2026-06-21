@@ -6,7 +6,13 @@
 
 	const $ = (sel) => document.querySelector(sel);
 
-	// Sticky add to cart
+	// Ensure gallery is visible even if WooCommerce JS is slow or blocked.
+	const gallery = $('.woocommerce-product-gallery');
+	if (gallery) {
+		gallery.style.opacity = '1';
+	}
+
+	// Sticky add to cart bar
 	const summary = $('.zer-product-summary');
 	const stickyAtc = $('#zer-sticky-atc');
 	if (summary && stickyAtc) {
@@ -17,7 +23,6 @@
 		obs.observe(summary);
 	}
 
-	// Sticky add button
 	const stickyBtn = $('.zer-sticky-add-btn');
 	if (stickyBtn) {
 		stickyBtn.addEventListener('click', () => {
@@ -25,16 +30,4 @@
 			if (mainBtn) mainBtn.click();
 		});
 	}
-
-	// Product gallery zoom enhancement
-	const gallery = $('.woocommerce-product-gallery');
-	if (gallery) {
-		gallery.addEventListener('click', e => {
-			const img = e.target.closest('.woocommerce-product-gallery__image img');
-			if (img && !gallery.classList.contains('flex-active')) {
-				img.style.cursor = 'zoom-in';
-			}
-		});
-	}
-
 })();

@@ -27,6 +27,12 @@
 }
 .single-product .woocommerce-product-gallery {
 	position: relative;
+	opacity: 1 !important;
+}
+.single-product .woocommerce-product-gallery__wrapper {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 16px;
 }
 .single-product .woocommerce-product-gallery__image img {
 	border-radius: var(--zer-radius-lg);
