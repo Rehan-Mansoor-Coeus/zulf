@@ -1,6 +1,52 @@
 # Zulf e Raaz — Installation Guide
 
-Premium WordPress + WooCommerce theme for luxury hair care brands.
+**Standalone WordPress site** — this folder is the full website (not theme-only). Upload the entire `zulf-e-raaz` folder to your host's `public_html/` (or point the domain document root here).
+
+## Database configuration
+
+Edit **`wp-config.php`** in this folder (project root):
+
+```php
+define( 'DB_NAME', 'your_database_name' );
+define( 'DB_USER', 'your_database_user' );
+define( 'DB_PASSWORD', 'your_database_password' );
+define( 'DB_HOST', 'localhost' );
+
+define( 'WP_HOME', 'https://yourdomain.com' );
+define( 'WP_SITEURL', 'https://yourdomain.com' );
+```
+
+A blank template is in `wp-config-sample.php`.
+
+## Project structure
+
+```
+zulf-e-raaz/                 ← site root (upload this to live)
+├── wp-config.php            ← database credentials HERE
+├── index.php                ← WordPress
+├── wp-admin/
+├── wp-includes/
+├── wp-content/
+│   ├── plugins/             ← WooCommerce, etc.
+│   ├── uploads/             ← product images
+│   └── themes/zulf-e-raaz/  ← your theme (edit design here)
+├── router.php               ← local PHP dev server only
+└── bin/
+```
+
+## Local development
+
+```bash
+php -S 0.0.0.0:8080 -t /var/www/html/zulf-e-raaz /var/www/html/zulf-e-raaz/router.php
+```
+
+## Deploy to live hosting
+
+1. Create MySQL database on your host
+2. Export local database (`mysqldump zulf_e_raaz`) and import on live
+3. Upload **entire** `zulf-e-raaz` folder to `public_html/`
+4. Edit `wp-config.php` with live DB credentials and domain URL
+5. Run search-replace old URL → new domain in database if needed
 
 ## Requirements
 
@@ -22,15 +68,11 @@ Premium WordPress + WooCommerce theme for luxury hair care brands.
 
 ## Installation Steps
 
-### 1. Upload the Theme
+### 1. Upload the Site
 
-Copy the `zulf-e-raaz` folder to your WordPress themes directory:
+Upload the **entire** `zulf-e-raaz` folder to your hosting `public_html/` directory.
 
-```bash
-cp -r zulf-e-raaz /var/www/html/yoursite/wp-content/themes/
-```
-
-Or upload via **Appearance → Themes → Add New → Upload Theme**.
+The theme lives at `wp-content/themes/zulf-e-raaz/` — do not upload theme alone.
 
 ### 2. Activate the Theme
 
@@ -104,12 +146,15 @@ For PageSpeed 95+ scores:
 
 ```
 zulf-e-raaz/
-├── assets/css/          # critical.css, main.css, woocommerce.css
-├── assets/js/           # main.js, home.js, product.js, shop.js, marketing.js
-├── inc/                 # PHP modules (WC, AJAX, SEO, payments)
-├── template-parts/sections/  # 15 homepage sections
-├── woocommerce/         # WC template overrides
-└── front-page.php       # Homepage template
+├── wp-config.php        # Database + site URL
+├── wp-content/themes/zulf-e-raaz/
+│   ├── assets/css/      # critical.css, main.css, woocommerce.css
+│   ├── assets/js/
+│   ├── inc/             # PHP modules (WC, AJAX, SEO, payments)
+│   ├── template-parts/sections/
+│   ├── woocommerce/
+│   └── front-page.php
+└── router.php           # local dev server only
 ```
 
 ## Homepage Sections

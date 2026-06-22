@@ -1,0 +1,13 @@
+# Cache & local
+.cache-home.html
+.idea/
+
+# Uploads (large media — sync separately or use same DB on live)
+wp-content/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

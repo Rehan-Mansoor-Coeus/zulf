@@ -1,7 +1,8 @@
 #!/bin/bash
 # Scrape images from zulferaaz.shop Shopify CDN for theme assets
 set -e
-THEME="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+THEME="$ROOT/wp-content/themes/zulf-e-raaz"
 OUT="$THEME/assets/images/scraped"
 BASE="https://cdn.shopify.com/s/files/1/0769/7311/3444/files"
 mkdir -p "$OUT" "$THEME/assets/videos"
