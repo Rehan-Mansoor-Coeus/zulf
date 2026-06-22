@@ -438,6 +438,64 @@ function zer_related_products_args( $args ) {
 }
 add_filter( 'woocommerce_output_related_products_args', 'zer_related_products_args' );
 
+/**
+ * Suggested products heading on product detail page.
+ */
+function zer_related_products_heading() {
+	return __( 'Suggested For You', 'zulf-e-raaz' );
+}
+add_filter( 'woocommerce_product_related_products_heading', 'zer_related_products_heading' );
+
+/**
+ * Fill suggested products from same category when few related items exist.
+ *
+ * @param array $related_posts Related product IDs.
+ * @param int   $product_id    Current product ID.
+ * @return array
+ */
+function zer_suggested_product_ids( $related_posts, $product_id ) {
+	$related_posts = array_map( 'absint', (array) $related_posts );
+	$related_posts = array_diff( $related_posts, array( $product_id ) );
+
+	if ( count( $related_posts ) >= 4 ) {
+		return array_slice( $related_posts, 0, 4 );
+	}
+
+	$product = wc_get_product( $product_id );
+	if ( ! $product ) {
+		return $related_posts;
+	}
+
+	$query_args = array(
+		'post_type'      => 'product',
+		'posts_per_page' => 4,
+		'post__not_in'   => array_merge( array( $product_id ), $related_posts ),
+		'fields'         => 'ids',
+		'orderby'        => 'rand',
+		'post_status'    => 'publish',
+	);
+
+	$cat_ids = $product->get_category_ids();
+	if ( ! empty( $cat_ids ) ) {
+		$query_args['tax_query'] = array(
+			array(
+				'taxonomy' => 'product_cat',
+				'field'    => 'term_id',
+				'terms'    => $cat_ids,
+			),
+		);
+	}
+
+	$extra = get_posts( $query_args );
+	if ( empty( $extra ) ) {
+		unset( $query_args['tax_query'] );
+		$extra = get_posts( $query_args );
+	}
+
+	return array_slice( array_unique( array_merge( $related_posts, $extra ) ), 0, 4 );
+}
+add_filter( 'woocommerce_related_products', 'zer_suggested_product_ids', 10, 2 );
+
 function zer_get_product_categories() {
 	return get_terms( array(
 		'taxonomy'   => 'product_cat',

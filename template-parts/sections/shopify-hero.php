@@ -1,20 +1,27 @@
 <?php
-$headline = zer_get_option( 'hero_headline', 'Natural Hair Care That Actually Works' );
-$desc     = zer_get_option( 'hero_description', 'Premium Ayurvedic formulas trusted by 10,000+ customers across Pakistan.' );
-$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-$hero_img = zer_get_option( 'hero_image', ZER_URI . '/assets/images/demo/hero.jpg' );
+$hero_video = ZER_URI . '/assets/videos/hero.mp4';
+$hero_poster = ZER_URI . '/assets/images/scraped/hero-poster.jpg';
+$line_one    = zer_get_option( 'hero_headline', 'Everyday' );
+$line_two    = zer_get_option( 'hero_tagline', 'Care' );
 ?>
-<section class="sh-hero" id="zer-hero">
-	<div class="sh-hero-media">
-		<img src="<?php echo esc_url( $hero_img ); ?>" alt="<?php echo esc_attr( $headline ); ?>" class="sh-hero-img" loading="eager" fetchpriority="high">
+<section class="sh-hero-fluid" id="zer-hero">
+	<div class="sh-hero-media" aria-hidden="true">
+		<video
+			class="sh-hero-video"
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			poster="<?php echo esc_url( $hero_poster ); ?>"
+		>
+			<source src="<?php echo esc_url( $hero_video ); ?>" type="video/mp4">
+		</video>
 	</div>
-	<div class="sh-hero-content">
-		<p class="sh-hero-eyebrow" lang="ur" dir="rtl"><?php echo esc_html( zer_brand_name_ur() ); ?></p>
-		<h1 class="sh-hero-title"><?php echo esc_html( $headline ); ?></h1>
-		<p class="sh-hero-desc"><?php echo esc_html( $desc ); ?></p>
-		<div class="sh-hero-actions">
-			<a href="<?php echo esc_url( $shop_url ); ?>" class="sh-btn sh-btn-primary"><?php esc_html_e( 'Shop All Products', 'zulf-e-raaz' ); ?></a>
-			<a href="#sh-videos" class="sh-btn sh-btn-secondary"><?php esc_html_e( 'Watch Results', 'zulf-e-raaz' ); ?></a>
-		</div>
+	<div class="zer-container sh-hero-fluid-inner">
+		<h1 class="sh-hero-fluid-title">
+			<em><?php echo esc_html( $line_one ); ?></em><br>
+			<?php echo esc_html( $line_two ); ?>
+		</h1>
 	</div>
 </section>

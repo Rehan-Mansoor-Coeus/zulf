@@ -43,7 +43,6 @@ function zer_run_demo_import() {
 	}
 
 	$pages = array(
-		'about-us'  => array( 'title' => 'About Us', 'content' => '<p>Zulf e Raaz is a premium Ayurvedic hair care brand dedicated to transforming weak, damaged hair into strong, healthy locks using natural ingredients.</p>' ),
 		'contact'   => array( 'title' => 'Contact', 'content' => '<p>Email: support@zulferaaz.com<br>Phone: +92 300 1234567<br>WhatsApp: Available 24/7</p>' ),
 		'wishlist'  => array( 'title' => 'Wishlist', 'content' => '[zer_wishlist]' ),
 		'compare'   => array( 'title' => 'Compare Products', 'content' => '[zer_compare]' ),

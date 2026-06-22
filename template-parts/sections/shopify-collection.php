@@ -7,7 +7,7 @@ $shop_url = wc_get_page_permalink( 'shop' );
 <section class="sh-collection" id="zer-shop">
 	<div class="zer-container">
 		<div class="sh-section-head sh-section-head--center">
-			<h2><?php esc_html_e( 'Featured Products', 'zulf-e-raaz' ); ?></h2>
+			<h2><?php esc_html_e( 'Shop By Collection', 'zulf-e-raaz' ); ?></h2>
 			<p><?php esc_html_e( 'Handpicked bestsellers for your hair care routine', 'zulf-e-raaz' ); ?></p>
 		</div>
 		<ul class="sh-product-grid products" id="zer-collection-grid">
@@ -37,7 +37,7 @@ $shop_url = wc_get_page_permalink( 'shop' );
 	</div>
 	<div class="sh-split-banner-content">
 		<h2><?php esc_html_e( 'Ayurvedic Hair Care, Delivered to Your Door', 'zulf-e-raaz' ); ?></h2>
-		<p><?php esc_html_e( 'Free shipping nationwide. Cash on delivery available. 30-day satisfaction guarantee.', 'zulf-e-raaz' ); ?></p>
+		<p><?php esc_html_e( 'Cash on delivery available. Rs. 250 delivery nationwide. 30-day satisfaction guarantee.', 'zulf-e-raaz' ); ?></p>
 		<a href="<?php echo esc_url( $shop_url ); ?>" class="sh-btn sh-btn-primary"><?php esc_html_e( 'Shop Collection', 'zulf-e-raaz' ); ?></a>
 	</div>
 </section>

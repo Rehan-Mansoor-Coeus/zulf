@@ -4,7 +4,7 @@ set -e
 THEME="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$THEME/assets/images/scraped"
 BASE="https://cdn.shopify.com/s/files/1/0769/7311/3444/files"
-mkdir -p "$OUT"
+mkdir -p "$OUT" "$THEME/assets/videos"
 
 declare -A IMGS=(
   [insta-1]="logoofours_57.png?v=1773290977"
@@ -25,5 +25,11 @@ for name in "${!IMGS[@]}"; do
   curl -sL "$BASE/${IMGS[$name]}" -o "$OUT/${name}.${ext}"
   echo "Downloaded ${name}.${ext}"
 done
+
+curl -sL "https://zulferaaz.shop/cdn/shop/videos/c/vp/5ee3a9a974954a12ba2c4231c5b1fcb9/5ee3a9a974954a12ba2c4231c5b1fcb9.SD-480p-1.5Mbps-77240373.mp4?v=0" \
+  -o "$THEME/assets/videos/hero.mp4"
+curl -sL "https://zulferaaz.shop/cdn/shop/files/preview_images/5ee3a9a974954a12ba2c4231c5b1fcb9.thumbnail.0000000000_small.jpg?v=1772741963" \
+  -o "$OUT/hero-poster.jpg"
+echo "Downloaded hero.mp4 and hero-poster.jpg"
 
 echo "YouTube IDs (embed on homepage): FzahiGLp8d0 U0lRUMxCw9g iSOctS_1qyg 7PBOipHAwNw"

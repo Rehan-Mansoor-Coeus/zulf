@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZER_VERSION', '2.1.4' );
+define( 'ZER_VERSION', '2.1.8' );
 define( 'ZER_DIR', get_template_directory() );
 define( 'ZER_URI', get_template_directory_uri() );
 

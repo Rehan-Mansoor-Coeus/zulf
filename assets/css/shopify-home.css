@@ -62,7 +62,105 @@
 }
 .sh-section-head p { color: var(--sh-muted); font-size: 16px; }
 
-/* ── Hero (Shopify split) ── */
+/* ── Hero — full-width container-fluid (zulferaaz.shop) ── */
+.sh-hero-fluid {
+	position: relative;
+	width: 100%;
+	min-height: clamp(420px, 88vh, 920px);
+	overflow: hidden;
+	background: #1a1a1a;
+}
+.sh-hero-fluid .sh-hero-media {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+.sh-hero-fluid .sh-hero-video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center center;
+	display: block;
+}
+.sh-hero-fluid-inner {
+	position: relative;
+	z-index: 1;
+	min-height: clamp(420px, 88vh, 920px);
+	display: flex;
+	align-items: flex-end;
+	padding-bottom: clamp(36px, 7vw, 80px);
+}
+.sh-hero-fluid-title {
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: clamp(44px, 9vw, 96px);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	color: #fff;
+	margin: 0;
+	text-shadow: 0 2px 28px rgba(0, 0, 0, 0.35);
+}
+.sh-hero-fluid-title em {
+	font-style: italic;
+	font-weight: 400;
+}
+
+/* Legacy contained hero */
+.sh-hero-contained {
+	padding: 20px 0 8px;
+}
+.sh-hero-card {
+	position: relative;
+	overflow: hidden;
+	border-radius: 18px;
+	min-height: clamp(340px, 72vh, 760px);
+	background: #1a1a1a;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+.sh-hero-card-img {
+	width: 100%;
+	height: 100%;
+	min-height: clamp(340px, 72vh, 760px);
+	object-fit: cover;
+	object-position: center center;
+	display: block;
+}
+.sh-hero-card-overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: flex-start;
+	padding: clamp(24px, 5vw, 56px);
+	background: linear-gradient(180deg, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.45) 100%);
+}
+.sh-hero-card-title {
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: clamp(42px, 8vw, 84px);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: -0.03em;
+	color: #fff;
+	margin-bottom: 20px;
+	text-shadow: 0 2px 24px rgba(0,0,0,0.25);
+}
+.sh-hero-card-title em {
+	font-style: italic;
+	font-weight: 400;
+}
+.sh-btn-hero {
+	background: rgba(255, 255, 255, 0.95);
+	color: #121212 !important;
+	border: none;
+	padding: 14px 32px;
+}
+.sh-btn-hero:hover {
+	background: #fff;
+	opacity: 1;
+}
+
+/* Legacy split hero (unused) */
 .sh-hero {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -116,7 +214,16 @@
 	.sh-hero-content { padding: 64px 48px; }
 }
 
-/* ── Trust strip ── */
+body.zer-front-page .zer-announcement-bar {
+	background: #6b4a2e;
+}
+body.zer-front-page .sh-home {
+	overflow-x: hidden;
+}
+body.zer-front-page .sh-collection {
+	padding-top: 48px;
+}
+
 .sh-trust-strip {
 	border-top: 1px solid var(--sh-border);
 	border-bottom: 1px solid var(--sh-border);

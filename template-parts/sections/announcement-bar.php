@@ -3,7 +3,7 @@ if ( zer_get_option( 'announcement_enable', '1' ) !== '1' ) {
 	return;
 }
 $messages = array_filter( array(
-	zer_get_option( 'announcement_1', 'Free Shipping Nationwide' ),
+	zer_get_option( 'announcement_1', 'Nationwide Delivery — Rs. 250' ),
 	zer_get_option( 'announcement_2', 'Cash On Delivery Available' ),
 	zer_get_option( 'announcement_3', '30-Day Satisfaction Guarantee' ),
 ) );

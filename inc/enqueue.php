@@ -43,6 +43,10 @@ function zer_enqueue_assets() {
 		wp_enqueue_style( 'zer-woocommerce', ZER_URI . '/assets/css/woocommerce.css', array( 'zer-main' ), ZER_VERSION );
 	}
 
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		wp_enqueue_style( 'zer-shopify-home', ZER_URI . '/assets/css/shopify-home.css', array( 'zer-main' ), ZER_VERSION );
+	}
+
 	// Homepage + contact use minimal inline JS to prevent browser freeze.
 	if ( ! zer_is_light_page() ) {
 		wp_enqueue_script( 'zer-main', ZER_URI . '/assets/js/main.js', array(), ZER_VERSION, true );

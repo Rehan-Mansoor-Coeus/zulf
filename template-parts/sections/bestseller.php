@@ -55,7 +55,7 @@ if ( ! $product ) {
 				<ul class="zer-bestseller-features">
 					<li><?php esc_html_e( 'Reduces hair fall in 4 weeks', 'zulf-e-raaz' ); ?></li>
 					<li><?php esc_html_e( '100% natural Ayurvedic formula', 'zulf-e-raaz' ); ?></li>
-					<li><?php esc_html_e( 'Free shipping nationwide', 'zulf-e-raaz' ); ?></li>
+					<li><?php esc_html_e( 'Rs. 250 delivery nationwide', 'zulf-e-raaz' ); ?></li>
 				</ul>
 				<div class="zer-bestseller-actions">
 					<?php if ( $product->is_in_stock() ) : ?>

@@ -14,7 +14,6 @@ get_header();
 
 	<section class="sh-trust-strip">
 		<div class="zer-container sh-trust-inner">
-			<span><?php esc_html_e( 'Free Shipping Nationwide', 'zulf-e-raaz' ); ?></span>
 			<span><?php esc_html_e( 'Cash On Delivery', 'zulf-e-raaz' ); ?></span>
 			<span><?php esc_html_e( '100% Natural Ingredients', 'zulf-e-raaz' ); ?></span>
 			<span><?php esc_html_e( '10,000+ Happy Customers', 'zulf-e-raaz' ); ?></span>

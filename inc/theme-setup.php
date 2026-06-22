@@ -95,6 +95,21 @@ function zer_body_classes( $classes ) {
 }
 add_filter( 'body_class', 'zer_body_classes' );
 
+/**
+ * Remove broken About Us page (one-time).
+ */
+function zer_remove_about_page() {
+	if ( get_option( 'zer_about_removed' ) === ZER_VERSION ) {
+		return;
+	}
+	$page = get_page_by_path( 'about-us' );
+	if ( $page ) {
+		wp_trash_post( $page->ID );
+	}
+	update_option( 'zer_about_removed', ZER_VERSION );
+}
+add_action( 'init', 'zer_remove_about_page', 5 );
+
 function zer_excerpt_length( $length ) {
 	return 25;
 }
@@ -220,7 +235,6 @@ function zer_fallback_menu() {
 		<li><a href="<?php echo esc_url( add_query_arg( 'product_cat', 'hair-oils', $shop_url ) ); ?>"><?php esc_html_e( 'Hair Oil', 'zulf-e-raaz' ); ?></a></li>
 		<li><a href="<?php echo esc_url( add_query_arg( 'product_cat', 'shampoos', $shop_url ) ); ?>"><?php esc_html_e( 'Shampoo', 'zulf-e-raaz' ); ?></a></li>
 		<li><a href="<?php echo esc_url( add_query_arg( 'product_cat', 'accessories', $shop_url ) ); ?>"><?php esc_html_e( 'Accessories', 'zulf-e-raaz' ); ?></a></li>
-		<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'About Us', 'zulf-e-raaz' ); ?></a></li>
 		<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'zulf-e-raaz' ); ?></a></li>
 	</ul>
 	<?php

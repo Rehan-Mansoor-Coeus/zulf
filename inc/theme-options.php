@@ -124,7 +124,7 @@ function zer_render_options_page() {
 						</tr>
 						<tr>
 							<th><?php esc_html_e( 'Message 1', 'zulf-e-raaz' ); ?></th>
-							<td><input type="text" name="zer_theme_options[announcement_1]" value="<?php echo esc_attr( $get( 'announcement_1', 'Free Shipping Nationwide' ) ); ?>" class="large-text"></td>
+							<td><input type="text" name="zer_theme_options[announcement_1]" value="<?php echo esc_attr( $get( 'announcement_1', 'Nationwide Delivery — Rs. 250' ) ); ?>" class="large-text"></td>
 						</tr>
 						<tr>
 							<th><?php esc_html_e( 'Message 2', 'zulf-e-raaz' ); ?></th>
@@ -142,7 +142,11 @@ function zer_render_options_page() {
 					<table class="form-table">
 						<tr>
 							<th><?php esc_html_e( 'Headline', 'zulf-e-raaz' ); ?></th>
-							<td><input type="text" name="zer_theme_options[hero_headline]" value="<?php echo esc_attr( $get( 'hero_headline', 'Transform Weak Hair Into Strong, Healthy Hair Naturally' ) ); ?>" class="large-text"></td>
+							<td><input type="text" name="zer_theme_options[hero_headline]" value="<?php echo esc_attr( $get( 'hero_headline', 'Everyday' ) ); ?>" class="large-text"></td>
+						</tr>
+						<tr>
+							<th><?php esc_html_e( 'Hero Line 2', 'zulf-e-raaz' ); ?></th>
+							<td><input type="text" name="zer_theme_options[hero_tagline]" value="<?php echo esc_attr( $get( 'hero_tagline', 'Care' ) ); ?>" class="regular-text"></td>
 						</tr>
 						<tr>
 							<th><?php esc_html_e( 'Subheadline', 'zulf-e-raaz' ); ?></th>
