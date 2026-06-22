@@ -25,7 +25,7 @@ class WC_Gateway_JazzCash extends WC_Payment_Gateway {
 
 		$this->title       = $this->get_option( 'title', __( 'JazzCash', 'zulf-e-raaz' ) );
 		$this->description = $this->get_option( 'description', __( 'Pay securely with your JazzCash mobile account.', 'zulf-e-raaz' ) );
-		$this->enabled     = $this->get_option( 'enabled', 'yes' );
+		$this->enabled     = $this->get_option( 'enabled', 'no' );
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
@@ -36,7 +36,7 @@ class WC_Gateway_JazzCash extends WC_Payment_Gateway {
 				'title'   => __( 'Enable/Disable', 'zulf-e-raaz' ),
 				'type'    => 'checkbox',
 				'label'   => __( 'Enable JazzCash', 'zulf-e-raaz' ),
-				'default' => 'yes',
+				'default' => 'no',
 			),
 			'title' => array(
 				'title'   => __( 'Title', 'zulf-e-raaz' ),
@@ -89,7 +89,7 @@ class WC_Gateway_Easypaisa extends WC_Payment_Gateway {
 
 		$this->title       = $this->get_option( 'title', __( 'Easypaisa', 'zulf-e-raaz' ) );
 		$this->description = $this->get_option( 'description', __( 'Pay securely with your Easypaisa mobile account.', 'zulf-e-raaz' ) );
-		$this->enabled     = $this->get_option( 'enabled', 'yes' );
+		$this->enabled     = $this->get_option( 'enabled', 'no' );
 
 		add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
 	}
@@ -100,7 +100,7 @@ class WC_Gateway_Easypaisa extends WC_Payment_Gateway {
 				'title'   => __( 'Enable/Disable', 'zulf-e-raaz' ),
 				'type'    => 'checkbox',
 				'label'   => __( 'Enable Easypaisa', 'zulf-e-raaz' ),
-				'default' => 'yes',
+				'default' => 'no',
 			),
 			'title' => array(
 				'title'   => __( 'Title', 'zulf-e-raaz' ),
@@ -147,10 +147,9 @@ add_filter( 'woocommerce_cod_available_countries', 'zer_cod_available_countries'
 function zer_checkout_payment_icons() {
 	?>
 	<div class="zer-payment-icons">
-		<span class="zer-payment-label"><?php esc_html_e( 'We Accept:', 'zulf-e-raaz' ); ?></span>
-		<span class="zer-payment-badge"><?php esc_html_e( 'COD', 'zulf-e-raaz' ); ?></span>
-		<span class="zer-payment-badge"><?php esc_html_e( 'JazzCash', 'zulf-e-raaz' ); ?></span>
-		<span class="zer-payment-badge"><?php esc_html_e( 'Easypaisa', 'zulf-e-raaz' ); ?></span>
+		<span class="zer-payment-label"><?php esc_html_e( 'Payment:', 'zulf-e-raaz' ); ?></span>
+		<span class="zer-payment-badge"><?php esc_html_e( 'Cash on Delivery', 'zulf-e-raaz' ); ?></span>
+		<span class="zer-payment-badge"><?php esc_html_e( 'Rs. 250 Delivery', 'zulf-e-raaz' ); ?></span>
 	</div>
 	<?php
 }

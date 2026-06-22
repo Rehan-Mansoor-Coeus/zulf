@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 function zer_render_marketing_elements() {
 	zer_render_whatsapp_button();
-	if ( ! is_front_page() ) {
+	if ( ! is_front_page() && ! is_page( 'contact' ) && ! is_cart() && ! is_checkout() ) {
 		zer_render_quick_view_modal();
 	}
 }

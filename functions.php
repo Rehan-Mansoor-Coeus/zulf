@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZER_VERSION', '1.0.6' );
+define( 'ZER_VERSION', '2.1.4' );
 define( 'ZER_DIR', get_template_directory() );
 define( 'ZER_URI', get_template_directory_uri() );
 
@@ -18,6 +18,7 @@ require_once ZER_DIR . '/inc/customizer.php';
 require_once ZER_DIR . '/inc/ajax-handlers.php';
 require_once ZER_DIR . '/inc/seo-schema.php';
 require_once ZER_DIR . '/inc/marketing.php';
+require_once ZER_DIR . '/inc/contact-form.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once ZER_DIR . '/inc/woocommerce.php';

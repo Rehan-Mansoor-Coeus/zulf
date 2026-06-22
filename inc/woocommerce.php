@@ -72,7 +72,7 @@ function zer_single_product_summary() {
 		<?php woocommerce_template_single_rating(); ?>
 		<div class="zer-product-badges">
 			<span class="zer-badge zer-badge-cod"><?php esc_html_e( 'Cash on Delivery', 'zulf-e-raaz' ); ?></span>
-			<span class="zer-badge zer-badge-shipping"><?php esc_html_e( 'Free Shipping', 'zulf-e-raaz' ); ?></span>
+			<span class="zer-badge zer-badge-shipping"><?php esc_html_e( 'Rs. 250 Delivery', 'zulf-e-raaz' ); ?></span>
 		</div>
 		<?php woocommerce_template_single_price(); ?>
 		<?php if ( $product->is_on_sale() ) : ?>
@@ -265,6 +265,138 @@ function zer_cod_gateway( $gateways ) {
 	return $gateways;
 }
 add_filter( 'woocommerce_payment_gateways', 'zer_cod_gateway' );
+
+/**
+ * Checkout: Cash on Delivery only.
+ */
+function zer_cod_only_gateways( $gateways ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $gateways;
+	}
+	if ( isset( $gateways['cod'] ) ) {
+		return array( 'cod' => $gateways['cod'] );
+	}
+	return array();
+}
+add_filter( 'woocommerce_available_payment_gateways', 'zer_cod_only_gateways' );
+
+/**
+ * Ensure Pakistan flat-rate delivery and COD are configured.
+ */
+function zer_ensure_pakistan_shipping( $cost = 250 ) {
+	if ( ! class_exists( 'WC_Shipping_Zone' ) ) {
+		return;
+	}
+
+	$zone_id = null;
+	foreach ( WC_Shipping_Zones::get_zones() as $zone_data ) {
+		if ( 'Pakistan' === $zone_data['zone_name'] ) {
+			$zone_id = (int) $zone_data['zone_id'];
+			break;
+		}
+	}
+
+	if ( ! $zone_id ) {
+		$zone = new WC_Shipping_Zone();
+		$zone->set_zone_name( 'Pakistan' );
+		$zone->add_location( 'PK', 'country' );
+		$zone_id = $zone->save();
+	}
+
+	$zone         = new WC_Shipping_Zone( $zone_id );
+	$methods      = $zone->get_shipping_methods();
+	$flat_settings = array(
+		'title'      => __( 'Delivery Charges', 'zulf-e-raaz' ),
+		'tax_status' => 'none',
+		'cost'       => (string) $cost,
+	);
+
+	$updated = false;
+	foreach ( $methods as $method ) {
+		if ( 'flat_rate' === $method->id ) {
+			update_option( 'woocommerce_flat_rate_' . $method->get_instance_id() . '_settings', $flat_settings );
+			$updated = true;
+			break;
+		}
+	}
+
+	if ( ! $updated ) {
+		$instance_id = $zone->add_shipping_method( 'flat_rate' );
+		update_option( 'woocommerce_flat_rate_' . $instance_id . '_settings', $flat_settings );
+	}
+}
+
+function zer_configure_checkout() {
+	if ( get_option( 'zer_checkout_configured' ) === ZER_VERSION ) {
+		return;
+	}
+
+	zer_ensure_pakistan_shipping( 250 );
+
+	$cod = get_option( 'woocommerce_cod_settings', array() );
+	$cod['enabled']            = 'yes';
+	$cod['title']              = __( 'Cash on Delivery', 'zulf-e-raaz' );
+	$cod['description']        = __( 'Pay with cash when your order is delivered to your doorstep.', 'zulf-e-raaz' );
+	$cod['instructions']       = __( 'Please keep exact cash ready. Delivery charge Rs. 250 applies nationwide.', 'zulf-e-raaz' );
+	$cod['enable_for_virtual'] = 'yes';
+	$cod['enable_for_methods'] = array();
+	update_option( 'woocommerce_cod_settings', $cod );
+
+	foreach ( array( 'bacs', 'cheque', 'jazzcash', 'easypaisa' ) as $gateway ) {
+		$settings = get_option( 'woocommerce_' . $gateway . '_settings', array() );
+		if ( is_array( $settings ) ) {
+			$settings['enabled'] = 'no';
+			update_option( 'woocommerce_' . $gateway . '_settings', $settings );
+		}
+	}
+
+	update_option( 'woocommerce_default_country', 'PK' );
+	update_option( 'woocommerce_allowed_countries', 'specific' );
+	update_option( 'woocommerce_specific_allowed_countries', array( 'PK' ) );
+	update_option( 'woocommerce_ship_to_countries', 'specific' );
+	update_option( 'woocommerce_specific_ship_to_countries', array( 'PK' ) );
+
+	update_option( 'zer_checkout_configured', ZER_VERSION );
+}
+add_action( 'init', 'zer_configure_checkout', 20 );
+
+/**
+ * Use classic cart/checkout shortcodes — block checkout hangs on PHP dev server.
+ */
+function zer_use_classic_cart_checkout() {
+	if ( get_option( 'zer_classic_checkout' ) === ZER_VERSION ) {
+		return;
+	}
+
+	$cart_id     = wc_get_page_id( 'cart' );
+	$checkout_id = wc_get_page_id( 'checkout' );
+
+	if ( $cart_id > 0 ) {
+		wp_update_post(
+			array(
+				'ID'           => $cart_id,
+				'post_content' => '[woocommerce_cart]',
+			)
+		);
+	}
+
+	if ( $checkout_id > 0 ) {
+		wp_update_post(
+			array(
+				'ID'           => $checkout_id,
+				'post_content' => '[woocommerce_checkout]',
+			)
+		);
+	}
+
+	update_option( 'zer_classic_checkout', ZER_VERSION );
+}
+add_action( 'init', 'zer_use_classic_cart_checkout', 21 );
+
+function zer_disable_checkout_blocks() {
+	return false;
+}
+add_filter( 'woocommerce_should_load_cart_checkout_blocks', 'zer_disable_checkout_blocks' );
 
 function zer_setup_shipping_zones() {
 	if ( get_option( 'zer_shipping_zones_created' ) ) {

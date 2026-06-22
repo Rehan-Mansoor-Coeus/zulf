@@ -7,10 +7,24 @@
 
 defined( 'ABSPATH' ) || exit;
 
-function zer_enqueue_assets() {
-	$skip_fonts = is_front_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() );
+function zer_is_light_page() {
+	return is_front_page() || is_page( 'contact' ) || is_cart() || is_checkout();
+}
 
-	if ( $skip_fonts ) {
+function zer_enqueue_assets() {
+	$skip_fonts = zer_is_light_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() );
+
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'zer-critical', ZER_URI . '/assets/css/critical.css', array(), ZER_VERSION );
+		wp_enqueue_style( 'zer-main', ZER_URI . '/assets/css/main.css', array( 'zer-critical' ), ZER_VERSION );
+		wp_enqueue_style( 'zer-shopify-home', ZER_URI . '/assets/css/shopify-home.css', array( 'zer-main' ), ZER_VERSION );
+	} elseif ( is_page( 'contact' ) || is_cart() || is_checkout() ) {
+		wp_enqueue_style( 'zer-critical', ZER_URI . '/assets/css/critical.css', array(), ZER_VERSION );
+		wp_enqueue_style( 'zer-main', ZER_URI . '/assets/css/main.css', array( 'zer-critical' ), ZER_VERSION );
+		if ( is_page( 'contact' ) ) {
+			wp_enqueue_style( 'zer-shopify-home', ZER_URI . '/assets/css/shopify-home.css', array( 'zer-main' ), ZER_VERSION );
+		}
+	} elseif ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) {
 		wp_enqueue_style( 'zer-critical', ZER_URI . '/assets/css/critical.css', array(), ZER_VERSION );
 		wp_enqueue_style( 'zer-main', ZER_URI . '/assets/css/main.css', array( 'zer-critical' ), ZER_VERSION );
 	} else {
@@ -24,23 +38,24 @@ function zer_enqueue_assets() {
 		wp_enqueue_style( 'zer-main', ZER_URI . '/assets/css/main.css', array( 'zer-critical' ), ZER_VERSION );
 	}
 
+
 	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
 		wp_enqueue_style( 'zer-woocommerce', ZER_URI . '/assets/css/woocommerce.css', array( 'zer-main' ), ZER_VERSION );
 	}
 
-	// Homepage uses zero theme JS to prevent browser freeze.
-	if ( ! is_front_page() ) {
+	// Homepage + contact use minimal inline JS to prevent browser freeze.
+	if ( ! zer_is_light_page() ) {
 		wp_enqueue_script( 'zer-main', ZER_URI . '/assets/js/main.js', array(), ZER_VERSION, true );
 
 		if ( function_exists( 'is_product' ) && is_product() ) {
-			wp_enqueue_script( 'zer-product', ZER_URI . '/assets/js/product.js', array( 'zer-main' ), ZER_VERSION, true );
+			wp_enqueue_script( 'zer-product', ZER_URI . '/assets/js/product.js', array( 'jquery', 'zer-main' ), ZER_VERSION, true );
 		}
 
 		if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_category() || is_product_tag() ) ) {
 			wp_enqueue_script( 'zer-shop', ZER_URI . '/assets/js/shop.js', array( 'zer-main' ), ZER_VERSION, true );
 		}
 
-		$load_marketing = ! ( function_exists( 'is_woocommerce' ) && is_woocommerce() );
+		$load_marketing = ! ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) && ! is_page( 'contact' );
 		if ( $load_marketing ) {
 			wp_enqueue_script( 'zer-marketing', ZER_URI . '/assets/js/marketing.js', array( 'zer-main' ), ZER_VERSION, true );
 		}
@@ -66,10 +81,6 @@ function zer_optimize_assets() {
 	if ( ! function_exists( 'is_cart' ) ) {
 		return;
 	}
-	if ( ! is_cart() && ! is_checkout() && ! is_account_page() ) {
-		wp_dequeue_script( 'wc-cart-fragments' );
-	}
-
 	if ( function_exists( 'is_woocommerce' ) && is_woocommerce() && ! is_cart() && ! is_checkout() ) {
 		wp_dequeue_style( 'wc-blocks-style' );
 		wp_dequeue_style( 'wc-blocks-vendors-style' );
@@ -83,8 +94,22 @@ function zer_optimize_assets() {
 		wp_dequeue_script( 'zoom' );
 		wp_dequeue_script( 'sourcebuster-js' );
 		wp_dequeue_script( 'wc-order-attribution' );
-		wp_dequeue_script( 'wc-single-product' );
-		wp_dequeue_script( 'jquery-blockui' );
+	}
+
+	if ( is_cart() || is_checkout() ) {
+		wp_dequeue_script( 'zer-main' );
+		wp_dequeue_script( 'zer-marketing' );
+		wp_dequeue_script( 'zer-shop' );
+		wp_dequeue_script( 'zer-product' );
+		wp_dequeue_script( 'sourcebuster-js' );
+		wp_dequeue_script( 'wc-order-attribution' );
+		wp_dequeue_style( 'wc-blocks-style' );
+		wp_dequeue_style( 'wc-blocks-vendors-style' );
+		wp_dequeue_style( 'wc-blocks-packages-style' );
+		wp_dequeue_style( 'wc-blocks-style-cart' );
+		wp_dequeue_style( 'wc-blocks-style-checkout' );
+		wp_deregister_style( 'wc-blocks-style' );
+		wp_deregister_style( 'wc-blocks-vendors-style' );
 	}
 
 	if ( is_front_page() ) {
@@ -109,7 +134,10 @@ function zer_optimize_assets() {
 add_action( 'wp_enqueue_scripts', 'zer_optimize_assets', 999 );
 
 function zer_disable_cart_fragments( $enqueue ) {
-	if ( is_cart() || is_checkout() ) {
+	if ( ! function_exists( 'is_woocommerce' ) ) {
+		return $enqueue;
+	}
+	if ( is_cart() || is_checkout() || is_shop() || is_product() || is_product_category() || is_product_tag() ) {
 		return $enqueue;
 	}
 	return false;
@@ -126,7 +154,7 @@ function zer_defer_scripts( $tag, $handle, $src ) {
 add_filter( 'script_loader_tag', 'zer_defer_scripts', 10, 3 );
 
 function zer_preload_fonts() {
-	if ( is_front_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) {
+	if ( zer_is_light_page() || ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) ) {
 		return;
 	}
 	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
@@ -179,29 +207,33 @@ function zer_disable_front_bloat() {
 }
 add_action( 'wp_enqueue_scripts', 'zer_disable_front_bloat', 999 );
 
-function zer_home_footer_script() {
-	if ( ! is_front_page() ) {
+function zer_light_footer_script() {
+	if ( ! zer_is_light_page() ) {
 		return;
 	}
 	?>
 	<script>
 	(function () {
+		document.body.style.overflow = '';
+		document.body.style.pointerEvents = '';
 		var toggle = document.getElementById('zer-mobile-toggle');
 		var nav = document.getElementById('zer-nav');
-		if (!toggle || !nav) return;
-		nav.classList.remove('is-open');
-		toggle.addEventListener('click', function () {
-			var open = nav.classList.toggle('is-open');
-			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			document.body.style.overflow = open ? 'hidden' : '';
-		});
-		nav.querySelectorAll('a').forEach(function (link) {
-			link.addEventListener('click', function () {
-				nav.classList.remove('is-open');
-				toggle.setAttribute('aria-expanded', 'false');
-				document.body.style.overflow = '';
+		if (toggle && nav) {
+			nav.classList.remove('is-open');
+			toggle.setAttribute('aria-expanded', 'false');
+			toggle.addEventListener('click', function () {
+				var open = nav.classList.toggle('is-open');
+				toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+				document.body.style.overflow = open ? 'hidden' : '';
 			});
-		});
+			nav.querySelectorAll('a').forEach(function (link) {
+				link.addEventListener('click', function () {
+					nav.classList.remove('is-open');
+					toggle.setAttribute('aria-expanded', 'false');
+					document.body.style.overflow = '';
+				});
+			});
+		}
 		var searchToggle = document.querySelector('.zer-search-toggle');
 		var searchBar = document.getElementById('zer-search-bar');
 		if (searchToggle && searchBar) {
@@ -223,11 +255,15 @@ function zer_home_footer_script() {
 				if (answer) answer.hidden = expanded;
 			});
 		});
+		document.querySelectorAll('.zer-popup-overlay').forEach(function (overlay) {
+			overlay.hidden = true;
+			overlay.classList.remove('is-active');
+		});
 	})();
 	</script>
 	<?php
 }
-add_action( 'wp_footer', 'zer_home_footer_script', 99 );
+add_action( 'wp_footer', 'zer_light_footer_script', 99 );
 
 function zer_clear_home_cache() {
 	$cache = ABSPATH . '.cache-home.html';

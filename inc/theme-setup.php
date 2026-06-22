@@ -81,6 +81,13 @@ function zer_body_classes( $classes ) {
 	if ( is_front_page() ) {
 		$classes[] = 'zer-front-page';
 	}
+	if ( is_page( 'contact' ) ) {
+		$classes[] = 'zer-light-page';
+	}
+	if ( is_cart() || is_checkout() ) {
+		$classes[] = 'zer-light-page';
+		$classes[] = 'zer-checkout-flow';
+	}
 	if ( function_exists( 'is_woocommerce' ) && is_woocommerce() ) {
 		$classes[] = 'zer-woocommerce';
 	}
